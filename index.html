@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee Sensory Control Map</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Prototype 01</p>
+          <h1>Coffee Sensory Control Map</h1>
+        </div>
+        <div class="status-pill" id="cupStatus">Balanced / Golden zone</div>
+      </header>
+
+      <section class="workspace" aria-label="Coffee extraction prototype">
+        <aside class="panel controls-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Input Variables</p>
+            <h2>추출 레버</h2>
+          </div>
+          <div id="controls" class="control-stack"></div>
+        </aside>
+
+        <section class="map-panel">
+          <div class="map-header">
+            <div>
+              <p class="eyebrow">Sensory Hex Map</p>
+              <h2>감각 변화</h2>
+            </div>
+            <div class="target-readout">
+              <span id="zoneLabel">Golden Cup 근접</span>
+              <strong id="coordinateLabel">EY 20.3% / TDS 1.35%</strong>
+            </div>
+          </div>
+
+          <div class="radar-wrap">
+            <svg id="radar" viewBox="0 0 460 460" role="img" aria-labelledby="radarTitle radarDesc">
+              <title id="radarTitle">커피 감각 육각형 그래프</title>
+              <desc id="radarDesc">산미, 단맛, 쓴맛, 바디, 향 강도, 클린컵 점수를 보여준다.</desc>
+            </svg>
+          </div>
+
+          <div class="model-note">
+            <strong>근거</strong>
+            <span>
+              수치 계산은 SCA Brewing Control Chart의 TDS/EY 축과 UC Davis Sensory Brewing Control Chart의
+              strength, extraction yield, brew ratio 관계를 사용합니다. 감각 점수는 논문 방향성을 바탕으로 한
+              1차 휴리스틱 모델입니다.
+            </span>
+          </div>
+        </section>
+
+        <aside class="panel results-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Calculated Outputs</p>
+            <h2>결과값</h2>
+          </div>
+
+          <div class="metric-grid">
+            <label class="metric-card">
+              <span>Extraction Yield</span>
+              <input id="metric-ey" type="number" step="0.1" min="8" max="32" />
+              <small>% extracted from dry coffee</small>
+            </label>
+            <label class="metric-card">
+              <span>TDS / Strength</span>
+              <input id="metric-tds" type="number" step="0.01" min="0.6" max="2.4" />
+              <small>% dissolved solids in cup</small>
+            </label>
+            <label class="metric-card">
+              <span>Brew Ratio</span>
+              <input id="metric-ratio" type="number" step="0.1" min="8" max="24" />
+              <small>water : coffee</small>
+            </label>
+            <label class="metric-card">
+              <span>Dissolved Solids</span>
+              <input id="metric-solids" type="number" step="0.1" min="0.5" max="8" />
+              <small>grams in beverage</small>
+            </label>
+          </div>
+
+          <div class="diagnosis">
+            <h3>진단</h3>
+            <p id="diagnosisText"></p>
+          </div>
+
+          <div class="references">
+            <h3>Scientific Basis</h3>
+            <a href="https://coffeecenter.ucdavis.edu/news/uc-davis-coffee-center-contributes-research-new-brewing-control-chart" target="_blank" rel="noreferrer">UC Davis Sensory Brewing Control Chart</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/36988107/" target="_blank" rel="noreferrer">Guinard et al., Journal of Food Science, 2023</a>
+            <a href="https://pubs.acs.org/doi/10.1021/acs.jafc.7b04848" target="_blank" rel="noreferrer">Toward a New Brewing Control Chart</a>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7536440/" target="_blank" rel="noreferrer">Brew temperature sensory study</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
