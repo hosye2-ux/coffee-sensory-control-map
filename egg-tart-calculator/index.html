@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fff7ee">
+    <title>에그타르트 레시피 단가 계산기</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">8개 기준</p>
+          <h1>에그타르트 계산기</h1>
+        </div>
+        <div class="batch-pill" aria-label="현재 생산 수량">
+          <span id="batchCount">8</span>개
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="계산기 탭">
+        <button class="tab active" type="button" data-tab="measure">계량</button>
+        <button class="tab" type="button" data-tab="process">공정</button>
+        <button class="tab" type="button" data-tab="cost">단가</button>
+      </nav>
+
+      <section class="panel active" id="measure" aria-labelledby="measure-title">
+        <div class="section-head">
+          <div>
+            <h2 id="measure-title">계량</h2>
+            <p>사용량 하나를 바꾸면 전체 재료가 같은 비율로 변경됩니다.</p>
+          </div>
+          <button class="ghost-button" type="button" id="resetMeasure">8개 기준</button>
+        </div>
+
+        <div class="recipe-table" role="table" aria-label="에그타르트 계량">
+          <div class="table-head" role="row">
+            <span role="columnheader">재료명</span>
+            <span role="columnheader">기준량(8개)</span>
+            <span role="columnheader">사용량</span>
+          </div>
+          <div id="measureRows"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="process" aria-labelledby="process-title">
+        <div class="section-head">
+          <div>
+            <h2 id="process-title">공정</h2>
+            <p>쉘과 필링 순서대로 작업 흐름을 정리했습니다.</p>
+          </div>
+        </div>
+
+        <article class="process-block">
+          <h3>타르트 쉘</h3>
+          <ol>
+            <li>물, 백설탕, 소금을 섞어 완전히 녹인 뒤 냉장 보관합니다.</li>
+            <li>버터를 새끼손톱 크기 정도로 잘게 쪼갭니다.</li>
+            <li>박력분과 버터를 잘 섞습니다.</li>
+            <li>차갑게 만들어둔 소금물을 붓고 빠르게 반죽합니다. 오래 치대지 않습니다.</li>
+            <li>반죽을 위생팩에 넣고 직사각형으로 납작하게 폅니다.</li>
+            <li>냉장고에서 2시간 이상 휴지합니다. 2~3일 보관 가능합니다.</li>
+            <li>반죽을 꺼내 3절 접기를 2번 합니다.</li>
+            <li>약 1.5mm 두께로 밀어 틀에 넣습니다. 바닥이 살짝 비칠 정도가 좋습니다.</li>
+            <li>누름돌을 채워 냉동 보관합니다.</li>
+            <li>구보먼트 오븐 기준 180도에서 18분 1차 굽기합니다.</li>
+            <li>조금 식힌 뒤 누름돌을 제거합니다. 뜨거우니 조심합니다.</li>
+            <li>180도에서 10분 2차 굽기합니다.</li>
+          </ol>
+          <div class="note">
+            <strong>쉘 주의사항</strong>
+            <p>반죽은 최대한 차갑게 유지합니다. 버터가 녹기 시작하면 결이 무너져 바삭함이 덜합니다. 많이 치대면 글루텐이 생겨 딱딱해지므로 최소로 만집니다. 오븐마다 굽는 시간 차이가 있습니다.</p>
+          </div>
+        </article>
+
+        <article class="process-block">
+          <h3>필링</h3>
+          <ol>
+            <li>계란을 노른자만 분리합니다. 알끈과 흰자는 최대한 제거합니다.</li>
+            <li>생크림과 백설탕을 넣고 약 40도 정도로 가볍게 데웁니다.</li>
+            <li>데운 생크림을 분리한 노른자에 부어 섞습니다.</li>
+            <li>체에 한 번 걸러 준비한 쉘에 붓습니다.</li>
+            <li>190도에서 20분 굽습니다. 쉘 크기가 작아 필링 양이 줄면 굽는 시간도 줄입니다.</li>
+          </ol>
+          <div class="note">
+            <strong>필링 주의사항</strong>
+            <p>생크림을 너무 뜨겁게 데우면 노른자가 익습니다. 체에 걸러야 알끈이 제거되어 텍스처가 부드럽고 깔끔합니다. 과다 굽기는 계란 비린내와 분리 현상을 만들 수 있습니다. 섞을 때 거품이 나지 않게 합니다.</p>
+          </div>
+          <div class="note muted">
+            <strong>생크림 메모</strong>
+            <p>동물성 생크림 사용을 권장합니다. 매일 제품이 깔끔하고 맛이 좋으며, 덴마크, 서울우유, 남양은 취향에 따라 테스트해 선택합니다.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="cost" aria-labelledby="cost-title">
+        <div class="section-head">
+          <div>
+            <h2 id="cost-title">단가</h2>
+            <p>구입량과 구입단가를 입력하면 현재 사용량 기준 원가가 계산됩니다.</p>
+          </div>
+        </div>
+
+        <div class="cost-list" id="costRows" aria-label="재료별 단가 계산"></div>
+
+        <section class="total-box" aria-label="제품 원가 합계">
+          <div>
+            <span>제품생산 단가</span>
+            <strong id="totalCost">0원</strong>
+          </div>
+          <div>
+            <span>1개당 단가</span>
+            <strong id="unitCost">0원</strong>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
