@@ -82,6 +82,10 @@ h1 {
 }
 
 .batch-pill {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
   flex: 0 0 auto;
   min-width: 74px;
   padding: 9px 12px 10px;
@@ -92,6 +96,30 @@ h1 {
   text-align: center;
   font-weight: 950;
   box-shadow: var(--shadow-soft);
+}
+
+.batch-pill input {
+  width: 45px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-strong);
+  font-size: 24px;
+  font-weight: 950;
+  line-height: 1;
+  text-align: right;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.batch-pill input::-webkit-outer-spin-button,
+.batch-pill input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.batch-pill input:focus {
+  box-shadow: none;
 }
 
 .batch-pill span {

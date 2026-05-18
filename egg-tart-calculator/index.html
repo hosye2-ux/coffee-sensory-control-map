@@ -14,9 +14,10 @@
           <p class="eyebrow">8개 기준</p>
           <h1>에그타르트 계산기</h1>
         </div>
-        <div class="batch-pill" aria-label="현재 생산 수량">
-          <span id="batchCount">8</span>개
-        </div>
+        <label class="batch-pill" aria-label="현재 생산 수량">
+          <input id="batchCount" inputmode="decimal" type="number" min="0" step="1" value="8" aria-label="생산 개수">
+          <span>개</span>
+        </label>
       </header>
 
       <nav class="tabs" aria-label="계산기 탭">

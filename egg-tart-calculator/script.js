@@ -33,6 +33,16 @@ buildMeasureRows();
 buildCostRows();
 syncAll();
 
+batchCount.addEventListener("input", () => {
+  const nextCount = parseNumber(batchCount.value);
+  if (nextCount === null) return;
+
+  state.scale = nextCount / BASE_COUNT;
+  syncMeasureInputs();
+  syncCosts();
+  saveState();
+});
+
 document.querySelector("#resetMeasure").addEventListener("click", () => {
   state.scale = 1;
   syncAll();
@@ -161,7 +171,9 @@ function syncAll() {
 }
 
 function syncMeasureInputs(activeInput) {
-  batchCount.textContent = formatAmount(BASE_COUNT * state.scale);
+  if (document.activeElement !== batchCount) {
+    batchCount.value = formatInput(BASE_COUNT * state.scale);
+  }
 
   ingredients.forEach((item) => {
     const input = document.querySelector(`[data-measure-id="${item.id}"]`);
