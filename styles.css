@@ -100,6 +100,10 @@ h3 {
   align-items: stretch;
 }
 
+.mobile-tabs {
+  display: none;
+}
+
 .panel,
 .map-panel {
   border: 1px solid rgba(31, 36, 32, 0.08);
@@ -331,8 +335,12 @@ h3 {
 }
 
 @media (max-width: 760px) {
+  body {
+    background: var(--paper);
+  }
+
   .app-shell {
-    padding: 16px;
+    padding: 12px;
   }
 
   .topbar,
@@ -343,6 +351,56 @@ h3 {
     display: grid;
   }
 
+  .topbar {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .topbar .eyebrow {
+    display: none;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .status-pill {
+    min-width: 0;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .mobile-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 8px 0 10px;
+    background: var(--paper);
+  }
+
+  .mobile-tab {
+    min-height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .mobile-tab.is-active {
+    border-color: rgba(47, 125, 92, 0.42);
+    background: var(--green);
+    color: #ffffff;
+  }
+
+  .workspace {
+    gap: 10px;
+  }
+
   .status-pill,
   .target-readout {
     justify-self: stretch;
@@ -351,14 +409,97 @@ h3 {
   }
 
   .map-panel {
-    min-height: 560px;
+    position: sticky;
+    top: 56px;
+    z-index: 10;
+    min-height: 0;
+    padding: 12px;
+    box-shadow: 0 8px 28px rgba(42, 38, 31, 0.12);
+  }
+
+  .map-header {
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .map-header .eyebrow,
+  .map-header h2 {
+    display: none;
+  }
+
+  .target-readout {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .target-readout strong {
+    font-size: 13px;
+  }
+
+  .radar-wrap {
+    max-height: 240px;
+  }
+
+  #radar {
+    width: min(100%, 300px);
+  }
+
+  .radar-label {
+    font-size: 14px;
+  }
+
+  .radar-score {
+    font-size: 11px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .controls-panel,
+  .results-panel,
+  .model-note {
+    display: none;
+  }
+
+  body[data-mobile-view="controls"] .controls-panel,
+  body[data-mobile-view="results"] .results-panel {
+    display: grid;
+  }
+
+  body[data-mobile-view="basis"] .model-note {
+    display: grid;
+  }
+
+  .panel-heading {
+    margin-bottom: 12px;
+  }
+
+  .control-stack,
+  .metric-grid {
+    gap: 10px;
+  }
+
+  .control {
+    padding: 11px;
+  }
+
+  .control-hint {
+    display: none;
   }
 
   .model-note {
     grid-template-columns: 1fr;
+    margin-top: 0;
   }
 
   .metric-card input {
     font-size: 25px;
+  }
+
+  .references {
+    margin-top: 12px;
   }
 }

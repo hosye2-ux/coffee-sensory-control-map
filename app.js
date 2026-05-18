@@ -376,6 +376,18 @@ function sync() {
   renderRadar();
 }
 
+function bindMobileTabs() {
+  document.body.dataset.mobileView = "controls";
+  document.querySelectorAll(".mobile-tab").forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.mobileTarget;
+      document.body.dataset.mobileView = target === "results-panel" ? "results" : target === "model-note" ? "basis" : "controls";
+      document.querySelectorAll(".mobile-tab").forEach((tab) => tab.classList.toggle("is-active", tab === button));
+    });
+  });
+}
+
 renderControls();
 bindMetricInputs();
+bindMobileTabs();
 sync();
